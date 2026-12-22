@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Spin | Study Challenge</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>DSA Spin</h1>
+        <p>Pick a topic. Learn it. Master It.</p>
+    </header>
+    <main>
+        <section  id="mode-switch">
+            <div class="modee-switch">
+                <input type="radio" name="mode" id="academic" value="academic" checked>
+                <label for="academic">  📚 Academic</label>
+
+                <input type="radio" name="mode" id="off-the-cuff" value="off-the-cuff">
+                <label for="off-the-cuff"> 🧠 Off the Cuff</label>
+            </div>
+        </section>
+
+       
+       <section id="academic-content">
+    
+    <div class="topic-display">
+        <p class="topic-label" id="academic-label">READY?</p>
+     <br>
+        <div id="academic-topic">Ready?</div>
+    </div>
+
+    <button id="academic-spin">Spin</button>
+
+    <button id="start-research">
+        Start 15 min Research
+    </button>
+</section>
+
+            
+<section id="off-cuff-content" hidden>
+
+    <div class="topic-display">
+        <div id="random-topic">Ready?</div>
+    </div>
+
+    <button id="random-spin">Spin</button>
+
+    <button id="start-speaking">
+        Start 1 min Speaking
+    </button>
+</section>
+        
+    <footer>
+        <p>Learn it. Understand it. Explain it.</p>
+    </footer>
+<script src="script.js" defer></script>
+</body>
+
+</html>

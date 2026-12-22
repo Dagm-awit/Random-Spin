@@ -1,0 +1,225 @@
+
+
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: #eee9dd;
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(105, 75, 48, 0.25),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 90% 20%,
+            rgba(34, 85, 65, 0.25),
+            transparent 40%
+        ),
+        #101915;
+}
+
+
+/* =========================
+   2. HEADER
+========================= */
+
+header {
+    text-align: center;
+    padding: 30px 15px;
+}
+
+header h1 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    color: #f1e9d9;
+}
+header p {
+    color: #aaa99b;
+    font-size: 14px;
+}
+
+
+/* =========================
+   3. MAIN LAYOUT
+========================= */
+
+main {
+    width: 90%;
+    max-width: 900px;
+    margin: 35px auto;
+    text-align: center;
+}
+
+
+/* =========================
+   4. MODE SWITCH
+========================= */
+
+.modee-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+
+    padding: 5px;
+    border-radius: 50px;
+
+    background: #202b25;
+    border: 1px solid #39443a;
+}
+
+.modee-switch input {
+    display: none;
+}
+
+.modee-switch label {
+    padding: 12px 22px;
+    border-radius: 40px;
+
+    color: #b9b9ad;
+    font-size: 14px;
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.modee-switch input:checked + label {
+    background: #d28a51;
+    color: #172019;
+}
+
+
+/* =========================
+   5. TOPIC DISPLAY
+========================= */
+
+#academic-content,
+#off-cuff-content {
+    margin-top: 65px;
+}
+
+.topic-display {
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    margin: 35px auto;
+    padding: 25px;
+
+    border-top: 1px solid #39443a;
+    border-bottom: 1px solid #39443a;
+}
+
+#academic-topic,
+#random-topic {
+    font-family: Georgia, serif;
+    font-size: clamp(35px, 6vw, 70px);
+    color: #f0e8d8;
+    text-align: center;
+}
+
+
+/* =========================
+   6. BUTTONS
+========================= */
+
+button {
+    border: 1px solid #566456;
+    border-radius: 40px;
+
+    padding: 14px 25px;
+    margin: 8px;
+
+    background: transparent;
+    color: #eee9dd;
+
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+button:hover {
+    border-color: #d28a51;
+    transform: translateY(-2px);
+}
+
+
+/* Main draw buttons */
+
+#academic-spin,
+#random-spin {
+    background: #d28a51;
+    border: none;
+    color: #172019;
+
+    padding: 16px 35px;
+    font-size: 15px;
+}
+
+#academic-spin:hover,
+#random-spin:hover {
+    background: #e2a36e;
+}
+
+
+/* =========================
+   7. FOOTER
+========================= */
+
+footer {
+    text-align: center;
+    padding: 35px 15px;
+    margin-top: 60px;
+
+    color: #898f85;
+    font-size: 13px;
+}
+
+
+/* =========================
+   8. RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 600px) {
+
+    header h1 {
+        font-size: 32px;
+    }
+
+    .modee-switch label {
+        padding: 11px 14px;
+        font-size: 12px;
+    }
+
+    .topic-display {
+        min-height: 150px;
+    }
+
+    button {
+        padding: 13px 18px;
+    }
+}
+
+
+/* Keep inactive mode hidden */
+
+[hidden] {
+    display: none !important;
+}
+.topic-label {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: #D69B58;
+    font-weight: bold;
+    margin-bottom: 15px;
+    text-align: center;
+}
