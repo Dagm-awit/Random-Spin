@@ -1,31 +1,74 @@
 
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Arial&display=swap');
+
+:root {
+    --space-50: #efeef6;
+    --space-100: #e0deed;
+    --space-200: #c0bcdc;
+    --space-300: #a19bca;
+    --space-400: #8279b9;
+    --space-500: #6358a7;
+    --space-600: #4f4686;
+    --space-700: #3b3564;
+    --space-800: #272343;
+    --space-900: #141221;
+    --space-950: #0e0c17;
+
+    --background: var(--space-50);
+    --surface: var(--space-100);
+    --surface-soft: var(--space-50);
+    --text: var(--space-900);
+    --text-muted: var(--space-600);
+    --accent: var(--space-500);
+    --accent-hover: var(--space-600);
+    --border: var(--space-200);
+    --timer-background: var(--space-50);
+    --timer-circle: var(--space-200);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --background: var(--space-950);
+        --surface: var(--space-900);
+        --surface-soft: var(--space-800);
+        --text: var(--space-50);
+        --text-muted: var(--space-300);
+        --accent: var(--space-400);
+        --accent-hover: var(--space-300);
+        --border: var(--space-700);
+        --timer-background: var(--space-950);
+        --timer-circle: var(--space-700);
+    }
+}
 
 * {
     box-sizing: border-box;
 }
+html {
+    min-height: 100%;
+    overflow-y: auto;
+}
 body {
     margin: 0;
     min-height: 100vh;
+    height: auto;
+    overflow-y: auto;
     font-family: Arial, sans-serif;
-    color: #eee9dd;
+    color: var(--text);
     background:
         radial-gradient(
             circle at 10% 10%,
-            rgba(105, 75, 48, 0.25),
+            rgba(161, 155, 202, 0.18),
             transparent 35%
         ),
         radial-gradient(
             circle at 90% 20%,
-            rgba(34, 85, 65, 0.25),
+            rgba(99, 88, 167, 0.12),
             transparent 40%
         ),
-        #101915;
+        var(--background);
+    transition: background 0.3s ease, color 0.3s ease;
 }
-
-
-/* =========================
-   2. HEADER
-========================= */
 
 header {
     text-align: center;
@@ -33,21 +76,18 @@ header {
 }
 
 header h1 {
-    font-family: Georgia, serif;
-    font-size: 38px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 48px;
+    font-weight: 600;
     letter-spacing: 1px;
     margin-bottom: 8px;
-    color: #f1e9d9;
+    color: var(--text);
 }
+
 header p {
-    color: #aaa99b;
+    color: var(--text-muted);
     font-size: 14px;
 }
-
-
-/* =========================
-   3. MAIN LAYOUT
-========================= */
 
 main {
     width: 90%;
@@ -56,21 +96,14 @@ main {
     text-align: center;
 }
 
-
-/* =========================
-   4. MODE SWITCH
-========================= */
-
 .modee-switch {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-
     padding: 5px;
     border-radius: 50px;
-
-    background: #202b25;
-    border: 1px solid #39443a;
+    background: var(--surface);
+    border: 1px solid var(--border);
 }
 
 .modee-switch input {
@@ -80,27 +113,21 @@ main {
 .modee-switch label {
     padding: 12px 22px;
     border-radius: 40px;
-
-    color: #b9b9ad;
+    color: var(--text-muted);
     font-size: 14px;
     cursor: pointer;
-
     transition: 0.3s ease;
 }
 
 .modee-switch input:checked + label {
-    background: #d28a51;
-    color: #172019;
+    background: var(--accent);
+    color: var(--space-50);
 }
 
-
-/* =========================
-   5. TOPIC DISPLAY
-========================= */
-
 #academic-content,
-#off-cuff-content {
-    margin-top: 65px;
+#random-content {
+    margin-top: 25px;
+    transition: opacity 0.3s ease;
 }
 
 .topic-display {
@@ -109,90 +136,101 @@ main {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-
-    margin: 35px auto;
+    margin: 5px auto;
     padding: 25px;
-
-    border-top: 1px solid #39443a;
-    border-bottom: 1px solid #39443a;
+    border: none;
+    background: transparent;
 }
 
 #academic-topic,
 #random-topic {
-    font-family: Georgia, serif;
-    font-size: clamp(35px, 6vw, 70px);
-    color: #f0e8d8;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(42px, 7vw, 76px);
+    font-weight: 500;
+    color: var(--text);
     text-align: center;
 }
 
+#topic-top,#topic-top-2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 18px;
+    letter-spacing: 4px;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 15px;
+    text-align: center;
+}
 
-/* =========================
-   6. BUTTONS
-========================= */
+#academic-content.is-spinning,
+#random-content.is-spinning {
+    opacity: 0.65;
+}
+
+#academic-content.has-result .topic-label,
+#random-content.has-result .topic-label {
+    color: var(--text-muted);
+}
+
+#academic-content.has-result #academic-topic,
+#random-content.has-result #random-topic {
+    color: var(--text);
+    transition: color 0.3s ease;
+}
 
 button {
-    border: 1px solid #566456;
+    border: 1px solid var(--border);
     border-radius: 40px;
-
     padding: 14px 25px;
     margin: 8px;
-
     background: transparent;
-    color: #eee9dd;
-
+    color: var(--text);
     font-size: 14px;
     font-weight: bold;
     cursor: pointer;
-
     transition: 0.3s ease;
 }
 
-button:hover {
-    border-color: #d28a51;
+button:hover:not(:disabled) {
+    border-color: var(--accent);
     transform: translateY(-2px);
 }
 
-
-/* Main draw buttons */
-
 #academic-spin,
 #random-spin {
-    background: #d28a51;
+    background: var(--accent);
     border: none;
-    color: #172019;
-
+    color: var(--space-50);
     padding: 16px 35px;
     font-size: 15px;
 }
 
-#academic-spin:hover,
-#random-spin:hover {
-    background: #e2a36e;
+#academic-spin:hover:not(:disabled),
+#random-spin:hover:not(:disabled) {
+    background: var(--accent-hover);
 }
 
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
 
-/* =========================
-   7. FOOTER
-========================= */
+input[type="radio"]:disabled + label {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
 
 footer {
     text-align: center;
     padding: 35px 15px;
     margin-top: 60px;
-
-    color: #898f85;
+    color: var(--text-muted);
     font-size: 13px;
 }
 
-
-/* =========================
-   8. RESPONSIVE DESIGN
-========================= */
-
 @media (max-width: 600px) {
-
     header h1 {
-        font-size: 32px;
+        font-size: 40px;
     }
 
     .modee-switch label {
@@ -209,17 +247,138 @@ footer {
     }
 }
 
-
-/* Keep inactive mode hidden */
-
 [hidden] {
     display: none !important;
 }
-.topic-label {
-    font-size: 12px;
-    letter-spacing: 4px;
-    color: #D69B58;
-    font-weight: bold;
-    margin-bottom: 15px;
+
+#timer-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    min-height: 100vh;
+    z-index: 99999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+     overflow-y: auto;
+    box-sizing: border-box;
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(130, 121, 185, 0.18),
+            transparent 45%
+        ),
+        radial-gradient(
+            circle at bottom right,
+            rgba(99, 88, 167, 0.12),
+            transparent 45%
+        ),
+        var(--timer-background);
+    color: var(--text);
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+#timer-overlay[hidden] {
+    display: none;
+}
+
+.timer-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding: 30px 15px;
     text-align: center;
+}
+
+#timer-topic {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 32px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text);
+}
+
+#timer-status {
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: var(--accent);
+}
+
+.timer-circle {
+    width: 250px;
+    height: 250px;
+    border: 10px solid var(--timer-circle);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#timer-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 76px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+#timer-instruction {
+    color: var(--text-muted);
+    font-size: 1.3rem;
+}
+
+#timer-done {
+    padding: 15px 40px;
+    border: 2px solid var(--accent);
+    border-radius: 40px;
+    background: var(--accent);
+    color: var(--space-50);
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#timer-done:hover:not(:disabled) {
+    background: var(--accent-hover);
+}
+
+#timer-close {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    text-decoration: underline;
+    font-size: 1rem;
+    cursor: pointer;
+}
+.timer-guidelines {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.timer-guidelines button {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.timer-guidelines button.active {
+    background: var(--accent);
+    color: var(--space-50);
+}
+
+#define-content,
+#algorithm-content {
+    max-width: 450px;
+    line-height: 1.7;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+#define-content h3,
+#algorithm-content h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    color: var(--text);
+    font-size: 26px;
 }
